@@ -1,0 +1,35 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: appointment-service
+
+  datasource:
+    url: jdbc:mysql://localhost:3306/healthcare_appointments
+    username: root
+    password: Kajal_s26
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+  rabbitmq:
+    host: localhost
+    port: 5672
+    username: guest
+    password: guest
+
+app:
+  jwt:
+    secret: "change-this-secret-key-change-this-secret-key"
+    expiration-ms: 86400000
+
+  rabbitmq:
+    appointment-exchange: appointment.exchange
+    appointment-created-routing-key: appointment.created
+    appointment-created-queue: appointment.created.queue
